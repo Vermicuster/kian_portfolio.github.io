@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kian Seyedolmarashi</title>
+<meta name="description" content="Data science student at York University, aiming for data analyst and machine learning engineer roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, exact, a little personal: a data student who shows his working
+   IDEA   an atlas plate: every claim drawn on a true axis, starting at zero
+   PICTURE the same three opioid-death numbers on a switchable axis, 5,000 vs 0
+   COLOUR deep sea #0a2540 bands in both themes, sky #8fd3ff, white, signal pink #ff5c8a
+   TYPE   Hanken Grotesk 300 very large for names and figures, Hanken Grotesk to read
+   LAYOUT laptop: name across the top, the axis plate full width under it; phone: name, plate, buttons */
+:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;
+--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#0a2540,#eef3f8);--mut:light-dark(#4c5d70,#a7b4c3);
+--line:light-dark(#dfe5ec,#22324a);--soft:light-dark(#f3f6f9,#122033);--acc:light-dark(#c8104f,#ff7aa0);--bar:light-dark(#0a2540,#8fd3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}h3{font-size:22px;font-weight:700;line-height:1.25}
+p{margin:0}a{color:inherit}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.deep{background:var(--sea);color:#eef3f8}
+.lead{color:var(--mut);max-width:62ch;margin-top:12px}
+.deep .lead{color:#b9c7d8}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--sea);color:#eef3f8;border-bottom:1px solid #1c3a5c}
+.bar{display:flex;align-items:center;gap:16px;max-width:1340px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.me{font-weight:700;text-decoration:none;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600;color:#c3d1e0;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{color:#fff;background:#13345a}
+@media(max-width:600px){nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+</style>
+<header>
+  <div class="bar">
+    <a class="me" href="#top">Kian Seyedolmarashi</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#reflections">Reflections</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,72px)}
+.name{font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.035em}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.face{width:clamp(88px,9vw,124px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--sky);margin-bottom:22px}
+.tag{font-size:clamp(20px,2vw,24px);line-height:1.35;color:#fff;max-width:30ch}
+.aim{color:#b9c7d8;margin-top:12px;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#0a2540}
+.btn.line{background:transparent;color:#fff;border-color:#5d7896}
+.btn.line:hover{border-color:#fff}
+.mail{font-size:15px;color:#b9c7d8;margin-top:10px}
+.plate{margin:clamp(28px,4vw,48px) 0 0;background:#0f2d4d;border:1px solid #1c3a5c;border-radius:22px;padding:clamp(18px,3vw,32px)}
+.phead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.phead h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;max-width:28ch}
+.sw{display:inline-flex;background:#0a2540;border:1px solid #2a4a6e;border-radius:999px;padding:4px}
+.sw button{font:700 15px "Hanken Grotesk",sans-serif;min-height:40px;padding:8px 16px;border-radius:999px;border:0;background:transparent;color:#c3d1e0;cursor:pointer;white-space:nowrap}
+.sw button[aria-pressed=true]{background:var(--sky);color:#0a2540}
+.rows{margin-top:22px;display:grid;gap:14px}
+.r{display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:14px;align-items:center}
+.r b{font-weight:600;color:#c3d1e0}
+.track{height:34px;border-radius:0 8px 8px 0;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--sky);border-radius:0 8px 8px 0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.r:last-child .track i{background:var(--pink)}
+.r span{font-weight:700;font-size:20px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:14px;margin-top:6px}
+.ticks{position:relative;height:24px;border-top:1px solid #3a5878;font-size:13px;color:#9fb2c7}
+.ticks em{position:absolute;top:4px;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.ticks em:first-child{transform:none}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;margin-top:20px;padding-top:18px;border-top:1px solid #1c3a5c}
+.big{font-weight:300;font-size:clamp(38px,4.4vw,56px);line-height:1;letter-spacing:-.03em;color:#fff}
+.verdict p{color:#b9c7d8;margin-top:6px;font-size:16px}
+.src{font-size:13px;color:#8ea3bb;margin-top:14px}
+@media(max-width:600px){.sw{display:flex;width:100%}.sw button{flex:1;padding:8px 10px}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}.r,.axis{grid-template-columns:44px minmax(0,1fr) 60px;gap:10px}.r span{font-size:17px}}
+</style>
+<section class="band deep hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img class="face" src="img/kian-face.jpg" width="360" height="360" alt="Kian Seyedolmarashi">
+        <h1 class="name">Kian<br>Seyedolmarashi</h1>
+      </div>
+      <div>
+        <p class="tag">Data science student at York University. I find the story in the numbers, and tell it honestly.</p>
+        <p class="aim">Looking for a summer 2027 co-op or undergraduate research position as a data analyst or machine learning engineer.</p>
+        <div class="ctas">
+          <a class="btn" href="mailto:kian81@my.yorku.ca">Email me</a>
+          <a class="btn line" href="https://www.linkedin.com/in/kianmarashi691823233">LinkedIn</a>
+        </div>
+        <p class="mail">kian81@my.yorku.ca</p>
+      </div>
+    </div>
+
+    <figure class="plate" aria-labelledby="plate-title">
+      <div class="phead">
+        <h2 id="plate-title">Same three numbers, two stories. Where an axis starts decides which one you see.</h2>
+        <div class="sw" role="group" aria-label="Where the axis starts">
+          <button type="button" id="ax0" aria-pressed="true">Axis from 0</button>
+          <button type="button" id="ax5" aria-pressed="false">Axis from 5,000</button>
+        </div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="axis"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+      <div class="verdict">
+        <div><div class="big" id="vbig">35% fewer deaths</div><p id="vtext">The honest view: opioid deaths in Canada fell from 8,623 in 2023 to 5,608 in 2025. A real drop, and still about 15 deaths a day.</p></div>
+        <div><div class="big">Real data, real tricks</div><p>For a class project I had to argue against our own opioid campaign using only real numbers. Starting the axis at 5,000 made the drop look like a collapse. Learning that trick is why I start mine at zero.</p></div>
+      </div>
+      <p class="src">Apparent opioid toxicity deaths in Canada. Sources: Public Health Agency of Canada (June 2026); The Canadian Press (June 2025).</p>
+    </figure>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:22px;background:var(--sea);display:grid;place-items:center;overflow:hidden;position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.mono{font-weight:300;font-size:clamp(72px,9vw,128px);letter-spacing:-.05em;color:var(--sky)}
+.mono b{color:var(--pink);font-weight:300}
+.prose p+p{margin-top:14px}
+.facts{margin:0;display:grid;gap:14px}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:600}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.facts{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))}}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:260px}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="portrait" id="portrait"><img src="img/kian.jpg" width="800" height="1000" alt="Kian standing in front of Horseshoe Falls at Niagara Falls on a cloudy day."></div>
+    <div class="prose">
+      <h2>About me</h2>
+      <p class="lead" style="margin-bottom:18px">Born and raised in Tehran, now studying data science in Toronto.</p>
+      <p>Math has always been my strongest subject, and it is what led me to data science. What I love most is working with data: reading a chart, pulling the useful information out of it, and using machine learning to predict what comes next. Outside school, I completed a machine learning course with IMT from December 2022 to August 2023, after a MATLAB course at the University of Tehran.</p>
+      <p>What I don't like is a chart that misleads its reader. This year I learned exactly how that is done, and it made me more careful with every chart I make.</p>
+      <p>I'm aiming for data analyst and machine learning engineer roles: work where I can clean data, build and test models, and explain what they mean to people who have to act on them.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>BSc Data Science, York University, 2nd year</dd></div>
+      <div><dt>Graduating</dt><dd>Winter 2029</dd></div>
+      <div><dt>Languages</dt><dd>Persian (native) and English</dd></div>
+      <div><dt>Outside class</dt><dd>Events executive, York University Data Science Club</dd></div>
+      <div><dt>Work</dt><dd>Security guard with Paragon, about 1.5 years</dd></div>
+      <div><dt>Off the clock</dt><dd>Playing guitar</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.soft{background:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
+.kicker{font-size:15px;font-weight:600;color:var(--acc)}
+.proj h3{font-size:clamp(24px,2.6vw,32px);margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px;margin:22px 0}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs strong{display:block;font-weight:300;font-size:clamp(30px,3vw,40px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mut)}
+.did{margin:18px 0 0;padding-left:20px}
+.did li{margin:8px 0}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
+.panel h4{margin:0;font-size:18px;line-height:1.3}
+.panel .sub{font-size:14px;color:var(--mut);margin-top:4px}
+.acc{display:grid;gap:12px;margin-top:20px}
+.a{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px}
+.a .t{height:24px;background:color-mix(in srgb,var(--bar) 10%,transparent);border-radius:0 6px 6px 0}
+.a .t i{display:block;height:100%;background:color-mix(in srgb,var(--bar) 55%,transparent);border-radius:0 6px 6px 0}
+.a.fin{font-weight:700}.a.fin .t i{background:var(--acc)}
+.a span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scale{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:12px;font-size:13px;color:var(--mut)}
+.scale div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+.quote{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--soft);font-size:16px}
+.quote b{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj.one{grid-template-columns:minmax(0,1fr)}.proj.one p{max-width:72ch}
+@media(max-width:480px){.a,.scale{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.2em;font-size:14px}}
+</style>
+<section class="band soft" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Two projects from this year, each built on real data and checked the strict way.</p>
+
+    <article class="proj">
+      <div>
+        <p class="kicker">MATH 1130 final project, fall 2026 (team)</p>
+        <h3>Calling the next Blue Jays pitch before it is thrown</h3>
+        <p style="margin-top:12px">Our team asked whether public data can predict the next Toronto Blue Jays pitch from the game situation alone. If it can, opposing scouts can too, and that predictability is something coaches can fix. My part was the machine learning.</p>
+        <div class="figs">
+          <div><strong>2,788</strong><span>pitches, 2025 postseason</span></div>
+          <div><strong>55.6%</strong><span>right, final model</span></div>
+          <div><strong>+9.5 pts</strong><span>over always guessing fastball</span></div>
+        </div>
+        <ul class="did">
+          <li>Used only what is known before the pitch: pitcher, batter side, count, the previous pitch. Speed, spin and location were left out, because they describe the pitch being predicted.</li>
+          <li>Tested the way a scout would use it: each game predicted only from games played before it (walk-forward validation), after our professor showed that our first method could peek at the future.</li>
+          <li>Compared logistic regression, a decision tree, random forest, gradient boosting and XGBoost, tuned with nested grid search. All four tuned models finished within 0.5 points, so I picked the simplest one, by a rule set before seeing the results.</li>
+          <li>Used a bootstrap over games to test our claims. One claim, that pitchers are more predictable in two-strike and three-ball counts, did not hold up, so we stopped making it.</li>
+        </ul>
+        <ul class="chips" aria-label="Tools used">
+          <li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>GroupKFold</li><li>GridSearchCV</li><li>Bootstrap CIs</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Every model beats guessing, and knowing the pitcher matters most</h4>
+        <p class="sub">Share of pitch groups called correctly (fastball, breaking, offspeed) on 14 test games, 2,191 pitches. Axis starts at zero.</p>
+        <div class="acc" id="acc"></div>
+        <div class="scale"><span></span><div><span>0%</span><span>20%</span><span>40%</span><span>60%</span></div><span></span></div>
+        <p class="note">The final model is a logistic regression with 8 inputs, chosen for its best-calibrated probabilities (log loss 0.851), not only its top guess.</p>
+        <p class="quote">What a coach would hear: with Kevin Gausman on the mound, a left-handed hitter at 0-2 after fouling off a fastball, the model gives <b>69%</b> to his splitter. At 3-0 it gives <b>86%</b> to a fastball. Habits like these are what make a pitcher readable.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <p class="kicker">WRIT 2202 with Reuven Melaya, fall 2026</p>
+        <h3>Ready at Home: an opioid overdose awareness campaign</h3>
+        <p style="margin-top:12px">Reuven and I designed a full public health campaign that teaches adults and families to spot an opioid overdose and use naloxone. We split every stage 50/50 and kept a five-part project on schedule across the whole term.</p>
+        <ul class="did">
+          <li><b>Pitch and proposal (October).</b> A 4-week campaign to reach at least 10,000 adults and families, with an $11,000 budget, built on national data: 83% of opioid poisoning emergency visits in early 2025 were accidental.</li>
+          <li><b>Reverse Narrative (November).</b> We argued against our own campaign using only real data. I wrote the 500-word write-up and built two charts for our poster, including the one at the top of this page and one showing the 2023 death count revised from 8,049 to 8,623.</li>
+          <li><b>Campaign website (November).</b> I built the Ready at Home site: the signs of an overdose, five steps to give naloxone, the Good Samaritan law, a free kit finder, workshop sign-up, the data, and common questions.</li>
+        </ul>
+      </div>
+      <figure class="panel" style="margin:0">
+        <img src="img/ready-at-home.jpg" width="1600" height="950" alt="The Ready at Home campaign website: a red banner reading 'Overdoses often happen at home. Keep naloxone in yours.' beside a drawing of an open naloxone kit." style="border-radius:12px;border:1px solid var(--line)">
+        <figcaption class="note">The first screen of the Ready at Home website I built for the campaign.</figcaption>
+      </figure>
+    </article>
+
+    <article class="proj one">
+      <div>
+        <p class="kicker">MATH 1130, fall 2026</p>
+        <h3>Case studies in Python</h3>
+        <p style="margin-top:12px">Each MATH 1130 assignment is a Jupyter notebook built around a business case: the context first, then the code that answers it. My case studies covered data extraction and data transformation with pandas and NumPy, the groundwork for the pitch model above.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,15em);gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
+.inv h3{margin-bottom:8px}
+.inv p{color:var(--mut)}
+.inv figure{margin:0}
+.inv img{border-radius:14px}
+.off{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.off figure{margin:0}.off img{border-radius:14px}.off p{color:var(--mut);margin-top:8px}
+@media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inv figure{grid-column:1/-1;max-width:340px}.off{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="involvement">
+  <div class="wrap">
+    <h2>Beyond the classroom</h2>
+    <div class="inv">
+      <div>
+        <h3>Events executive, York University Data Science Club</h3>
+        <p>I'm on the club's executive team as events executive. The club runs events for students interested in data, such as Data Exchange with York University Libraries in October 2026, which introduced students to library research resources and data tools.</p>
+      </div>
+      <div>
+        <h3>Security guard, Paragon</h3>
+        <p>For about a year and a half I've worked shifts as a security guard. The most important thing the job taught me is how to work in a team and cooperate with the people on shift with me.</p>
+      </div>
+      <figure>
+        <img src="img/career-fair.jpg" width="800" height="1000" alt="Kian at a career fair, standing in a busy hall with employer booths behind him.">
+        <figcaption class="note">At a career fair, meeting employers.</figcaption>
+      </figure>
+    </div>
+    <div class="off">
+      <figure>
+        <img src="img/guitar.jpg" width="1400" height="816" alt="Black and white photo of Kian playing an acoustic guitar at home, seen through a doorway.">
+      </figure>
+      <div>
+        <h3>Off the clock</h3>
+        <p>When I'm not working with data, I play guitar. I've been playing for years, and it is still how I switch off after a long day of code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+.tbl th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:10px 14px 10px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;width:26%}
+.also{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;margin-top:28px}
+.also h3{font-size:18px;margin-bottom:6px}
+.certs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.certs figure{margin:0}.certs img{border-radius:12px;border:1px solid var(--line)}.certs h3{margin-bottom:14px}
+@media(max-width:760px){.certs{grid-template-columns:minmax(0,1fr)}}
+.also p{color:var(--mut)}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0;width:auto!important}.tbl td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mut)}.tbl td:first-child::before{display:none}.also{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft" id="skills">
+  <div class="wrap">
+    <h2>Skills, and where you can see them</h2>
+    <p class="lead">Every skill below points to work on this page.</p>
+    <table class="tbl">
+      <thead><tr><th>Skill</th><th>How I built it</th><th>Where you can see it</th></tr></thead>
+      <tbody>
+        <tr><td>Machine learning</td><td data-l="How I built it">Logistic regression, decision trees, random forests, gradient boosting and XGBoost in scikit-learn; IMT machine learning course, December 2022 to August 2023</td><td data-l="Where you can see it">Blue Jays pitch model; IMT certificate below</td></tr>
+        <tr><td>Testing models honestly</td><td data-l="How I built it">Walk-forward validation, nested grid search, game-level folds and bootstrap confidence intervals</td><td data-l="Where you can see it">Blue Jays pitch model, including the claim we dropped</td></tr>
+        <tr><td>Python (pandas, NumPy)</td><td data-l="How I built it">MATH 1130 case studies in data extraction and transformation</td><td data-l="Where you can see it">MATH 1130 case studies; the Blue Jays pitch model</td></tr>
+        <tr><td>Data visualization</td><td data-l="How I built it">Building charts for the Reverse Narrative, and learning how a chart can mislead</td><td data-l="Where you can see it">The axis chart at the top of this page</td></tr>
+        <tr><td>Writing for a reader</td><td data-l="How I built it">A pitch, a proposal, a persuasive write-up, a CV and this portfolio in WRIT 2202</td><td data-l="Where you can see it">The opioid campaign</td></tr>
+        <tr><td>Web and design</td><td data-l="How I built it">Designing a campaign website for adults and families</td><td data-l="Where you can see it">The Ready at Home website</td></tr>
+        <tr><td>Teamwork and time management</td><td data-l="How I built it">A five-part project shared 50/50 with a partner, a team ML project, and security shifts at Paragon</td><td data-l="Where you can see it">Both projects above</td></tr>
+      </tbody>
+    </table>
+    <div class="also">
+      <div><h3>Also familiar with</h3><p>MATLAB, SQL, R, Microsoft Office (Word, Excel, PowerPoint), Canva, Photoshop and Premiere Pro.</p></div>
+      <div><h3>Languages</h3><p>Persian (native) and English.</p></div>
+    </div>
+    <div class="certs">
+      <figure>
+        <img src="img/ml-certificate.jpg" width="957" height="651" alt="IMT certificate awarded to AmirKian Seyedolmarashi for completing the Machine Learning Course, December 2022 to August 2023.">
+      </figure>
+      <div>
+        <h3>Certificates</h3>
+        <dl class="facts">
+          <div><dt>IMT, December 2022 to August 2023</dt><dd>Machine Learning Course</dd></div>
+          <div><dt>University of Tehran, Engineering Skills Development Center, summer 2022</dt><dd>MATLAB (preliminary)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.lessons div{border-top:3px solid var(--acc);padding-top:14px}
+.lessons p{color:var(--mut);margin-top:10px}
+.take{margin-top:36px;font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:46ch}
+@media(max-width:800px){.lessons{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reflections">
+  <div class="wrap">
+    <h2>What WRIT 2202 taught me</h2>
+    <p class="lead">Analysis is only half the job. The other half is getting the right message to the right reader.</p>
+    <div class="lessons">
+      <div><h3>Write for the reader in front of you</h3><p>This term I wrote a pitch, a proposal for an executive director, a persuasive write-up, a CV and this portfolio. Each had a different reader, and I learned to ask who they are and what they need before writing a word.</p></div>
+      <div><h3>Don't let a chart fool you</h3><p>For the Reverse Narrative I started an axis at 5,000 and compared half a year of deaths with full years, and the result looked convincing. Seeing how easy that is made me a much harder audience for misleading charts. It is the skill I value most from this course.</p></div>
+      <div><h3>Work with your colleague, not around them</h3><p>Reuven and I shared every assignment 50/50. When we disagreed on how far our reverse narrative should go, we talked it through with the assignment sheet open and agreed on wording we both stood behind.</p></div>
+    </div>
+    <p class="take">What I'll take with me: before I share any chart or report, I check who it's for, what it really shows, and what it leaves out.</p>
+  </div>
+</section>
+
+<style>
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.cta h2{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.03em}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:#0f2d4d;border:1px solid #1c3a5c;text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--sky)}
+.links small{color:#9fb2c7;font-weight:400;font-size:14px;overflow-wrap:anywhere;text-align:right}
+footer{background:var(--sea);color:#8ea3bb;font-size:14px;padding:18px max(5vw,16px);border-top:1px solid #1c3a5c}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band deep" id="contact">
+  <div class="wrap cta">
+    <div>
+      <h2>Hiring a data analyst or ML co-op for summer 2027?</h2>
+      <p class="lead">I'm also open to undergraduate research positions at York, and always happy to talk data.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:kian81@my.yorku.ca">Email <small>kian81@my.yorku.ca</small></a>
+      <a href="https://www.linkedin.com/in/kianmarashi691823233">LinkedIn <small>linkedin.com/in/kianmarashi691823233</small></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Kian Seyedolmarashi, Toronto</span><span>Portfolio for WRIT 2202, December 2026</span></div></footer>
+
+<script>
+{
+const deaths=[["2023",8623],["2024",7146],["2025",5608]];
+const views={
+  zero:{min:0,max:9000,ticks:[0,3000,6000,9000],big:"35% fewer deaths",text:"The honest view: opioid deaths in Canada fell from 8,623 in 2023 to 5,608 in 2025. A real drop, and still about 15 deaths a day."},
+  five:{min:5000,max:9000,ticks:[5000,6000,7000,8000,9000],big:"Looks like 83% fewer",text:"The same numbers with the axis cut at 5,000: the 2025 bar shrinks to a sixth of the 2023 bar, so a 35% drop reads as a collapse. This is the version we used to argue against our own campaign."}
+};
+const rows=document.getElementById("rows"),ticks=document.getElementById("ticks");
+rows.innerHTML=deaths.map(([y,v])=>`<div class="r"><b>${y}</b><div class="track"><i data-v="${v}"></i></div><span>${v.toLocaleString("en-CA")}</span></div>`).join("");
+const b0=document.getElementById("ax0"),b5=document.getElementById("ax5");
+function show(k){
+  const v=views[k];
+  rows.querySelectorAll("i").forEach(i=>{i.style.width=((+i.dataset.v-v.min)/(v.max-v.min)*100).toFixed(1)+"%"});
+  const tk=ticks.clientWidth<320?v.ticks.filter((t,k,a)=>k===0||k===a.length-1):v.ticks;
+  ticks.innerHTML=tk.map(t=>`<em style="left:${((t-v.min)/(v.max-v.min)*100).toFixed(1)}%${t===v.max?";transform:translateX(-100%)":""}">${t.toLocaleString("en-CA")}</em>`).join("");
+  document.getElementById("vbig").textContent=v.big;
+  document.getElementById("vtext").textContent=v.text;
+  b0.setAttribute("aria-pressed",k==="zero");b5.setAttribute("aria-pressed",k==="five");
+}
+b0.addEventListener("click",()=>show("zero"));
+b5.addEventListener("click",()=>show("five"));
+show("zero");
+let cur="zero";b0.addEventListener("click",()=>cur="zero");b5.addEventListener("click",()=>cur="five");
+const ro=new ResizeObserver(()=>show(cur));ro.observe(ticks);
+
+const acc=[["Always guess fastball",46.1],["Most common for the count",48.8],["Pitcher + batter side",53.6],["Decision tree",54.0],["Final model",55.6]];
+document.getElementById("acc").innerHTML=acc.map(([n,v],k)=>`<div class="a${k===acc.length-1?" fin":""}"><div>${n}</div><div class="t"><i style="width:${(v/60*100).toFixed(1)}%"></i></div><span>${v.toFixed(1)}%</span></div>`).join("");
+}
+</script>
+</body>
+</html>
